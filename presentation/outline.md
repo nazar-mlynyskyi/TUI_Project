@@ -54,24 +54,24 @@ Názov, mená, predmet TUI, Zadanie 05.
   | Model | P | R | F1 | PR-AUC | FN/FP |
   |---|---|---|---|---|---|
   | LogReg | 0,488 | 0,412 | 0,447 | 0,431 | 30/22 |
-  | MLP-A | 0,872 | 0,667 | 0,756 | 0,836 | 17/5 |
-  | MLP-B | 0,824 | 0,549 | 0,659 | 0,731 | 23/6 |
+  | MLP-A | 0,857 | 0,706 | 0,774 | 0,828 | 15/6 |
+  | MLP-B | 0,756 | 0,608 | 0,674 | 0,744 | 20/10 |
 
 * Grafy `pr_curves.png`, `confusion_matrices.png`, `model_comparison.png`.
 * Prečo MLP > LogReg: poruchy vznikajú z nelineárnych pravidiel
   (výkon = moment × otáčky, rozdiel teplôt a otáčky, opotrebenie × moment).
 
 ### 9. Vplyv vyvažovania tried (≈ 0:45) – Člen 2
-* Pri prahu 0,5: MLP-B recall 0,882 (45/51), ale 98 falošných poplachov;
-  MLP-A recall 0,725, 8 falošných poplachov.
-* Po výbere prahu podľa F1 výhoda zaniká (F1 0,659 vs. 0,756).
+* Pri prahu 0,5: MLP-B recall 0,902 (46/51), ale 110 falošných poplachov;
+  MLP-A recall 0,765 (39/51), 7 falošných poplachov.
+* Po výbere prahu podľa F1 výhoda zaniká (F1 0,674 vs. 0,774).
 * Ide o jeden beh (seed 42) a test má iba 51 porúch, rozdiel medzi MLP-A a MLP-B
   môže byť pri inej inicializácii menší.
 
 ### 10. Analýza chýb (≈ 0:50) – Člen 2
 * FN = prehliadnutá porucha (odstávka, škody, bezpečnosť) – spravidla závažnejšie.
   FP = zbytočná kontrola, strata dôvery v poplachy.
-* Zo 17 prehliadnutých porúch MLP-A je 7 typu TWF (náhodné opotrebenie
+* Z 15 prehliadnutých porúch MLP-A je 6 typu TWF (náhodné opotrebenie
   200–240 min) – tie sa z ostatných veličín predpovedať nedajú.
 * Príklady: HDF tesne pri 8,6 K / 1380 rpm (UDI 4779, 3830), PWF s výkonom
   9010–9047 W (UDI 443, 2880); FP UDI 4414 (7,8 K, ale 1398 rpm).
