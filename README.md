@@ -34,8 +34,7 @@ V notebooku treba zvoliť *Run All* alebo spúšťať bunky postupne zhora nadol
 
 Vo VS Code treba otvoriť notebook a cez *Select Kernel* vybrať prostredie `.venv`.
 
-Celý beh trvá približne 6 minút na CPU. Bunky `[1]`–`[17]` trvajú asi 1 minútu,
-`[18]` a `[19]` sú doplnkové pokusy a možno ich vynechať.
+Celý beh trvá približne 1 minútu na CPU.
 
 ## 4. Bunky notebooku
 
@@ -50,7 +49,6 @@ Celý beh trvá približne 6 minút na CPU. Bunky `[1]`–`[17]` trvajú asi 1 m
 | `[12]` | výber rozhodovacieho prahu na validácii |
 | `[13]`–`[16]` | metriky na teste, matice zámen, PR krivky, porovnanie modelov |
 | `[17]` | chybne klasifikované vzorky |
-| `[18]`–`[19]` | veľkosť siete a citlivosť na seed |
 
 ## 5. Výstupy
 

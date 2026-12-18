@@ -1,5 +1,7 @@
 # Osnova prezentácie (7 – 10 min)
 
+Snímky s hovoreným textom v poznámkach: `presentation.pptx`.
+
 **Prediktívna údržba priemyselného zariadenia pomocou neurónovej siete**
 Všetky čísla pochádzajú z `results/` (notebook `predictive_maintenance.ipynb`, seed 42).
 
@@ -12,18 +14,18 @@ Rozdelenie pre dvojicu: **Člen 1** – problém, dáta, príprava dát, archite
 ### 1. Titulná snímka (≈ 0:20) – Člen 1
 Názov, mená, predmet TUI, Zadanie 05.
 
-### 2. Problém prediktívnej údržby (≈ 1:00) – Člen 1
+### 2. Problém prediktívnej údržby (≈ 0:45) – Člen 1
 * Reaktívna vs. preventívna vs. prediktívna údržba.
 * Úloha: z aktuálnych prevádzkových parametrov určiť **porucha / bez poruchy**
   (binárna klasifikácia stavu, nie odhad zostávajúcej životnosti).
 
-### 3. Dataset AI4I 2020 (≈ 1:00) – Člen 1
+### 3. Dataset AI4I 2020 (≈ 0:50) – Člen 1
 * UCI ID 601, 10 000 vzoriek, **syntetické dáta** (simulované podľa pravidiel).
 * Vstupy: Type (L/M/H), teplota vzduchu, procesná teplota, otáčky, krútiaci
   moment, opotrebenie nástroja. Cieľ: Machine failure.
 * Odstránené: UDI, Product ID, TWF, HDF, PWF, OSF, RNF → prečo (data leakage).
 
-### 4. Príprava dát a nerovnováha tried (≈ 1:15) – Člen 1
+### 4. Príprava dát a nerovnováha tried (≈ 1:10) – Člen 1
 * Graf `class_distribution.png`: 9 661 (96,61 %) vs. 339 porúch (3,39 %).
 * Model „vždy bez poruchy“: accuracy 96,6 %, recall 0 → accuracy je zavádzajúca.
 * Stratifikované delenie 70/15/15 (51 porúch vo validácii aj teste).
@@ -35,18 +37,18 @@ Názov, mená, predmet TUI, Zadanie 05.
 * `BCEWithLogitsLoss`, Adam (lr 1e-3), batch 128, `TensorDataset` + `DataLoader`,
   vlastná tréningová a validačná slučka, výber epochy podľa validačnej PR-AUC.
 
-### 6. Nevážené vs. vážené učenie (≈ 1:00) – Člen 2
+### 6. Nevážené vs. vážené učenie (≈ 0:55) – Člen 2
 * MLP-A: bez váh. MLP-B: `pos_weight = 6763 / 237 ≈ 28,5`.
 * Rovnaká architektúra, inicializácia, poradie dávok aj delenie dát.
 * Graf `learning_curves.png`: strata tréning/validácia, žiadne výrazné preučenie.
 
-### 7. Rozhodovací prah (≈ 1:00) – Člen 2
+### 7. Rozhodovací prah (≈ 0:55) – Člen 2
 * Graf `threshold_analysis.png`: nižší prah → vyšší recall, viac falošných
   poplachov; vyšší prah → opak.
 * Kritérium: max. F1 na validácii; prah sa pri teste nemení.
   Zvolené prahy: LogReg 0,25, MLP-A 0,55, MLP-B 0,97.
 
-### 8. Výsledky a porovnanie s logistickou regresiou (≈ 1:15) – Člen 2
+### 8. Výsledky a porovnanie s logistickou regresiou (≈ 1:10) – Člen 2
 * Tabuľka (test, 51 porúch):
 
   | Model | P | R | F1 | PR-AUC | FN/FP |
@@ -63,10 +65,10 @@ Názov, mená, predmet TUI, Zadanie 05.
 * Pri prahu 0,5: MLP-B recall 0,882 (45/51), ale 98 falošných poplachov;
   MLP-A recall 0,725, 8 falošných poplachov.
 * Po výbere prahu podľa F1 výhoda zaniká (F1 0,659 vs. 0,756).
-* Šesť seedov: F1 MLP-A 0,708 ± 0,040, MLP-B 0,673 ± 0,014 → prednosť MLP-A je
-  iba mierna; seed 42 bol pre MLP-A najpriaznivejší. Test má iba 51 porúch.
+* Ide o jeden beh (seed 42) a test má iba 51 porúch, rozdiel medzi MLP-A a MLP-B
+  môže byť pri inej inicializácii menší.
 
-### 10. Analýza chýb (≈ 1:00) – Člen 2
+### 10. Analýza chýb (≈ 0:50) – Člen 2
 * FN = prehliadnutá porucha (odstávka, škody, bezpečnosť) – spravidla závažnejšie.
   FP = zbytočná kontrola, strata dôvery v poplachy.
 * Zo 17 prehliadnutých porúch MLP-A je 7 typu TWF (náhodné opotrebenie
@@ -74,7 +76,7 @@ Názov, mená, predmet TUI, Zadanie 05.
 * Príklady: HDF tesne pri 8,6 K / 1380 rpm (UDI 4779, 3830), PWF s výkonom
   9010–9047 W (UDI 443, 2880); FP UDI 4414 (7,8 K, ale 1398 rpm).
 
-### 11. Záver a využitie (≈ 0:45) – Člen 2
+### 11. Záver a využitie (≈ 0:40) – Člen 2
 * MLP výrazne lepší ako lineárny model; prah je kľúčový nástroj na voľbu
   kompromisu FN/FP; pos_weight samotný nestačí.
 * Obmedzenie: syntetické dáta, 51 testovacích porúch → nutné overenie na reálnych dátach.
@@ -82,8 +84,7 @@ Názov, mená, predmet TUI, Zadanie 05.
 
 ### Ukážka funkčnosti (ak sa vyžaduje, ≈ 1 min)
 Notebook `predictive_maintenance.ipynb` – spustiť bunky `[1]`–`[17]`
-(asi 1 minúta), prechádzať časti A–G. Časť H (doplnkové pokusy, asi 5 minút) ukázať
-z uložených výstupov.
+(asi 1 minúta), prechádzať časti A–G.
 
 ---
 
